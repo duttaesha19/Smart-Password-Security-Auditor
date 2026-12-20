@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Smart Password & Security Auditor</title>
+  <style>
+    body { font-family: system-ui, -apple-system, sans-serif; background: #0f172a; color: #f8fafc; display: flex; justify-content: center; align-items: center; min-height: 100vh; margin: 0; padding: 16px; }
+    .card { background: #1e293b; padding: 28px; border-radius: 14px; width: 100%; max-width: 460px; box-shadow: 0 12px 30px rgba(0,0,0,0.4); border: 1px solid #334155; }
+    h2 { margin: 0 0 6px 0; font-size: 1.35rem; }
+    .subtitle { color: #94a3b8; font-size: 0.88rem; margin: 0 0 18px 0; }
+    .input-group { position: relative; display: flex; align-items: center; margin-bottom: 14px; }
+    input { width: 100%; padding: 12px 75px 12px 14px; border-radius: 8px; border: 1px solid #475569; background: #0f172a; color: white; font-size: 1rem; box-sizing: border-box; }
+    input:focus { outline: none; border-color: #38bdf8; }
+    .toggle-btn { position: absolute; right: 10px; background: #334155; color: #e2e8f0; border: none; padding: 5px 10px; border-radius: 6px; cursor: pointer; font-size: 0.8rem; }
+    .bar-bg { height: 8px; background: #334155; border-radius: 4px; overflow: hidden; margin-bottom: 14px; }
+    .bar-fill { height: 100%; width: 0%; transition: width 0.3s ease, background 0.3s ease; }
+    .metrics { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; background: #0f172a; padding: 12px; border-radius: 8px; margin-bottom: 16px; border: 1px solid #334155; }
+    .metric-label { font-size: 0.75rem; color: #94a3b8; text-transform: uppercase; letter-spacing: 0.5px; }
+    .metric-val { font-size: 0.95rem; font-weight: 600; color: #38bdf8; margin-top: 2px; }
+    ul { padding-left: 20px; font-size: 0.9rem; color: #cbd5e1; line-height: 1.7; margin: 0 0 18px 0; }
+    .met { color: #4ade80; text-decoration: line-through; opacity: 0.85; }
+    .actions { display: flex; gap: 10px; }
+    .action-btn { flex: 1; padding: 10px; border-radius: 8px; border: none; font-weight: 600; cursor: pointer; font-size: 0.88rem; }
+    .gen-btn { background: #2563eb; color: white; }
+    .gen-btn:hover { background: #1d4ed8; }
+    .copy-btn { background: #334155; color: #f8fafc; }
+    .copy-btn:hover { background: #475569; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h2>Smart Password & Security Auditor</h2>
+    <p class="subtitle">100% client-side entropy analysis & brute-force resistance check.</p>
+
+    <div class="input-group">
+      <input type="password" id="pwdInput" placeholder="Enter or generate a password..." oninput="auditPassword()" />
+      <button type="button" class="toggle-btn" onclick="toggleVisibility()" id="toggleBtn">Show</button>
+    </div>
+
+    <div class="bar-bg"><div id="strengthBar" class="bar-fill"></div></div>
+
+    <div class="metrics">
+      <div>
+        <div class="metric-label">Strength Rating</div>
+        <div class="metric-val" id="strengthLabel">Waiting...</div>
+      </div>
+      <div>
+        <div class="metric-label">Est. Crack Time</div>
+        <div class="metric-val" id="crackTime">—</div>
+      </div>
+    </div>
+
+    <ul id="checklist">
+      <li id="rule-len">At least 12 characters long</li>
+      <li id="rule-upper">Contains uppercase & lowercase letters</li>
+      <li id="rule-num">Contains at least one number (0-9)</li>
+      <li id="rule-sym">Contains a special symbol (!@#$%^&*)</li>
+      <li id="rule-common">Free of common patterns (1234, password, admin)</li>
+    </ul>
+
+    <div class="actions">
+      <button type="button" class="action-btn gen-btn" onclick="generateStrongPassword()">Generate Strong Password</button>
+      <button type="button" class="action-btn copy-btn" onclick="copyPassword()" id="copyBtn">Copy</button>
+    </div>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
