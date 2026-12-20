@@ -17,7 +17,7 @@ Many users rely on predictable passwords because standard strength meters only c
 
 ---
 ##Link of the website , generated from Git pages
-https://github.com/duttaesha19/Smart-Password-Security-Auditor.git
+[https://github.com/duttaesha19/Smart-Password-Security-Auditor.git](https://duttaesha19.github.io/Smart-Password-Security-Auditor/)
 
 ## How to Run Locally
 1. Clone this repository:
