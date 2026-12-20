@@ -16,6 +16,8 @@ Many users rely on predictable passwords because standard strength meters only c
 - **Logic:** Vanilla JavaScript (ES6)
 
 ---
+##Link of the website , generated from Git pages
+https://github.com/duttaesha19/Smart-Password-Security-Auditor.git
 
 ## How to Run Locally
 1. Clone this repository:
